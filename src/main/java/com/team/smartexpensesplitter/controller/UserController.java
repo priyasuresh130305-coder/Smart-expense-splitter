@@ -1,6 +1,7 @@
 package com.team.smartexpensesplitter.controller;
 
 import com.team.smartexpensesplitter.dto.UserDTO;
+import com.team.smartexpensesplitter.dto.UserResponseDTO;
 import com.team.smartexpensesplitter.entity.User;
 import com.team.smartexpensesplitter.service.UserService;
 
@@ -20,7 +21,7 @@ public class UserController {
 
     // Register User
     @PostMapping("/register")
-    public ResponseEntity<String> registerUser(
+    public ResponseEntity<UserResponseDTO> registerUser(
             @Valid @RequestBody UserDTO userDTO) {
 
         User user = new User(
@@ -29,8 +30,14 @@ public class UserController {
                 userDTO.getPassword()
         );
 
-        userService.registerUser(user);
+        User savedUser = userService.registerUser(user);
 
-        return ResponseEntity.ok("User registered successfully");
+        UserResponseDTO response = new UserResponseDTO(
+                savedUser.getId(),
+                savedUser.getName(),
+                savedUser.getEmail()
+        );
+
+        return ResponseEntity.ok(response);
     }
 }
