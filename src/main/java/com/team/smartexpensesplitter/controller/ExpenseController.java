@@ -48,4 +48,12 @@ public class ExpenseController {
         return ResponseEntity.ok(
                 expenseService.getExpenseById(id));
     }
+    // Delete Expense
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteExpense(@PathVariable Long id) {
+
+        expenseService.deleteExpense(id);
+
+        return ResponseEntity.ok("Expense deleted successfully");
+    }
 }

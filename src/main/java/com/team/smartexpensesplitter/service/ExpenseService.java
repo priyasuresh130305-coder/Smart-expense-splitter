@@ -93,4 +93,13 @@ public class ExpenseService {
                 expense.getPaidBy().getName()
         );
     }
+    // Delete Expense
+    public void deleteExpense(Long id) {
+
+        Expense expense = expenseRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Expense not found"));
+
+        expenseRepository.delete(expense);
+    }
 }
