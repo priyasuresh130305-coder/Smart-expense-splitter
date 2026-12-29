@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Expense Splitter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">S</span><div><strong>SplitWise</strong><small>SMART EXPENSE SPLITTER</small></div></div>
+    <p class="nav-label">WORKSPACE</p>
+    <button class="nav-link active" data-view="dashboard">▦ <span>Dashboard</span></button>
+    <button class="nav-link" data-view="users">♙ <span>Users</span></button>
+    <button class="nav-link" data-view="groups">▣ <span>Groups</span></button>
+    <button class="nav-link" data-view="members">♧ <span>Group members</span></button>
+    <button class="nav-link" data-view="expenses">↗ <span>Expenses</span></button>
+    <button class="nav-link" data-view="splits">⌁ <span>Expense splits</span></button>
+    <button class="nav-link" data-view="balances">◎ <span>Balances</span></button>
+    <button class="nav-link" data-view="payments">⇄ <span>Payments</span></button>
+    <div class="sidebar-note"><span class="status-dot"></span><span>Backend connection<br><b id="connection-label">Not checked</b></span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><p class="eyebrow">YOUR WORKSPACE</p><h1 id="page-title">Dashboard</h1></div>
+      <div class="api-setting"><label for="api-base">Backend URL</label><input id="api-base" value="http://localhost:8080" aria-label="Backend URL"><button id="save-api" class="btn btn-light">Save</button></div>
+    </header>
+
+    <section id="dashboard" class="view active">
+      <div class="welcome"><div><p class="eyebrow">OVERVIEW</p><h2>Manage shared expenses simply.</h2><p>Register users, organize groups, split expenses and track settlements.</p></div><div class="welcome-icon">₹</div></div>
+      <div class="stats">
+        <article class="stat-card"><span>Backend</span><strong id="dash-status">Unknown</strong><small>Connection status</small></article>
+        <article class="stat-card"><span>Selected group</span><strong id="dash-group">—</strong><small>Group ID <span id="dash-group-id">—</span></small></article>
+        <article class="stat-card"><span>Quick action</span><strong>New expense</strong><small>Use the Expenses section</small></article>
+      </div>
+      <div class="content-card"><div class="card-heading"><div><p class="eyebrow">GET STARTED</p><h3>How to use this application</h3></div></div>
+        <div class="steps"><div><b>01</b><span><strong>Create users</strong><small>Register people who will share expenses.</small></span></div><div><b>02</b><span><strong>Create a group</strong><small>For example, an Ooty trip or house expenses.</small></span></div><div><b>03</b><span><strong>Add members and expenses</strong><small>Add group members, then record each expense.</small></span></div><div><b>04</b><span><strong>Split and settle</strong><small>Generate equal splits, view balances and record payments.</small></span></div></div>
+      </div>
+      <div class="notice"><strong>Note:</strong> This is a frontend for your existing Spring Boot backend. It uses the REST endpoints already created in your project. It does not replace the backend or database.</div>
+    </section>
+
+    <section id="users" class="view">
+      <div class="section-grid">
+        <div class="content-card"><div class="card-heading"><div><p class="eyebrow">USER MANAGEMENT</p><h3>Register a user</h3></div></div>
+          <form data-endpoint="/api/users/register" data-method="POST" data-output="user-output">
+            <label>Full name<input name="name" required placeholder="e.g. Priya"></label>
+            <label>Email<input name="email" type="email" required placeholder="name@example.com"></label>
+            <label>Password<input name="password" type="password" required minlength="6" placeholder="Enter password"></label>
+            <button class="btn btn-primary">Register user</button>
+          </form><pre id="user-output" class="output">API response will appear here.</pre>
+        </div>
+        <div class="content-card"><h3>Endpoint</h3><p class="endpoint"><b>POST</b> /api/users/register</p><p class="muted">A successful response returns the new user's ID, name and email.</p></div>
+      </div>
+    </section>
+
+    <section id="groups" class="view">
+      <div class="section-grid">
+        <div class="content-card"><div class="card-heading"><div><p class="eyebrow">GROUP MANAGEMENT</p><h3>Create a group</h3></div></div>
+          <form data-endpoint="/api/groups" data-method="POST" data-output="group-output">
+            <label>Group name<input name="groupName" required placeholder="e.g. Ooty Trip"></label>
+            <label>Created by user ID<input name="createdByUserId" type="number" min="1" required placeholder="e.g. 1"></label>
+            <button class="btn btn-primary">Create group</button>
+          </form><pre id="group-output" class="output">API response will appear here.</pre>
+        </div>
+        <div class="content-card"><div class="card-heading"><div><p class="eyebrow">YOUR GROUPS</p><h3>Find a group</h3></div><button class="btn btn-light" id="load-groups">Load groups</button></div>
+          <label>Group ID<input id="group-lookup-id" type="number" min="1" placeholder="e.g. 1"></label><button class="btn btn-light" id="load-group-one">Get group by ID</button><pre id="groups-output" class="output">Group results will appear here.</pre>
+          <p class="endpoint"><b>GET</b> /api/groups &nbsp; <b>GET</b> /api/groups/{id}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="members" class="view">
+      <div class="section-grid">
+        <div class="content-card"><div class="card-heading"><div><p class="eyebrow">GROUP MEMBERS</p><h3>Add a member</h3></div></div>
+          <form data-endpoint="/api/group-members" data-method="POST" data-output="member-output">
+            <label>Group ID<input name="groupId" type="number" min="1" required></label><label>User ID<input name="userId" type="number" min="1" required></label>
+            <button class="btn btn-primary">Add member</button>
+          </form><pre id="member-output" class="output">API response will appear here.</pre>
+        </div>
+        <div class="content-card"><h3>View group members</h3><label>Group ID<input id="members-group-id" type="number" min="1" placeholder="e.g. 1"></label><button id="load-members" class="btn btn-light">Load members</button><pre id="members-output" class="output">Member list will appear here.</pre><p class="endpoint"><b>GET</b> /api/group-members/group/{groupId}</p></div>
+      </div>
+    </section>
+
+    <section id="expenses" class="view">
+      <div class="section-grid">
+        <div class="content-card"><div class="card-heading"><div><p class="eyebrow">EXPENSE MANAGEMENT</p><h3>Add an expense</h3></div></div>
+          <form data-endpoint="/api/expenses" data-method="POST" data-output="expense-output">
+            <label>Description<input name="description" required placeholder="Hotel booking"></label><label>Amount (₹)<input name="amount" type="number" min="0.01" step="0.01" required></label><label>Expense date<input name="expenseDate" type="date" required></label><label>Group ID<input name="groupId" type="number" min="1" required></label><label>Paid by user ID<input name="paidByUserId" type="number" min="1" required></label>
+            <button class="btn btn-primary">Add expense</button>
+          </form><pre id="expense-output" class="output">API response will appear here.</pre>
+        </div>
+        <div class="content-card"><h3>View group expenses</h3><label>Group ID<input id="expenses-group-id" type="number" min="1" placeholder="e.g. 1"></label><button id="load-expenses" class="btn btn-light">Load expenses</button><pre id="expenses-output" class="output">Expense list will appear here.</pre><p class="endpoint"><b>GET</b> /api/expenses/group/{groupId}</p></div>
+      </div>
+    </section>
+
+    <section id="splits" class="view">
+      <div class="section-grid">
+        <div class="content-card"><div class="card-heading"><div><p class="eyebrow">EXPENSE SPLITTING</p><h3>Split an expense equally</h3></div></div>
+          <form data-endpoint="/api/expense-splits" data-method="POST" data-output="split-output"><label>Expense ID<input name="expenseId" type="number" min="1" required></label><button class="btn btn-primary">Generate split</button></form><pre id="split-output" class="output">Split results will appear here.</pre>
+        </div>
+        <div class="content-card"><h3>View expense split</h3><label>Expense ID<input id="split-expense-id" type="number" min="1"></label><button id="load-splits" class="btn btn-light">Load split</button><pre id="splits-output" class="output">Split details will appear here.</pre><p class="endpoint"><b>GET</b> /api/expense-splits/expense/{expenseId}</p></div>
+      </div>
+    </section>
+
+    <section id="balances" class="view">
+      <div class="content-card narrow"><div class="card-heading"><div><p class="eyebrow">BALANCE MANAGEMENT</p><h3>Group balances and settlements</h3></div></div>
+        <label>Group ID<input id="balance-group-id" type="number" min="1" placeholder="e.g. 1"></label><button id="load-balances" class="btn btn-primary">Calculate balances</button><pre id="balances-output" class="output">Balance details will appear here.</pre>
+        <p class="endpoint"><b>GET</b> /api/balances/group/{groupId}</p><p class="muted">Only expenses with generated splits are included in the balance calculation.</p>
+      </div>
+    </section>
+
+    <section id="payments" class="view">
+      <div class="section-grid">
+        <div class="content-card"><div class="card-heading"><div><p class="eyebrow">PAYMENT TRACKING</p><h3>Record a payment</h3></div></div>
+          <form data-endpoint="/api/payments" data-method="POST" data-output="payment-output">
+            <label>Amount (₹)<input name="amount" type="number" min="0.01" step="0.01" required></label><label>Payment date<input name="paymentDate" type="date" required></label><label>Description<input name="description" required placeholder="Expense settlement"></label><label>Group ID<input name="groupId" type="number" min="1" required></label><label>Paid by user ID<input name="paidByUserId" type="number" min="1" required></label><label>Received by user ID<input name="receivedByUserId" type="number" min="1" required></label>
+            <button class="btn btn-primary">Record payment</button>
+          </form><pre id="payment-output" class="output">API response will appear here.</pre>
+        </div>
+        <div class="content-card"><h3>View group payments</h3><label>Group ID<input id="payments-group-id" type="number" min="1" placeholder="e.g. 1"></label><button id="load-payments" class="btn btn-light">Load payments</button><pre id="payments-output" class="output">Payment list will appear here.</pre><p class="endpoint"><b>GET</b> /api/payments/group/{groupId}</p></div>
+      </div>
+    </section>
+    <footer>Smart Expense Splitter · Spring Boot + MySQL</footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
