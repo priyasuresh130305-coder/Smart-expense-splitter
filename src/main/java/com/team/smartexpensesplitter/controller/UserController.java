@@ -9,6 +9,8 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
@@ -17,6 +19,14 @@ public class UserController {
 
     public UserController(UserService userService) {
         this.userService = userService;
+    }
+
+    private UserResponseDTO convertToDTO(User user) {
+        return new UserResponseDTO(
+                user.getId(),
+                user.getName(),
+                user.getEmail()
+        );
     }
 
     // Register User
@@ -32,12 +42,24 @@ public class UserController {
 
         User savedUser = userService.registerUser(user);
 
-        UserResponseDTO response = new UserResponseDTO(
-                savedUser.getId(),
-                savedUser.getName(),
-                savedUser.getEmail()
-        );
+        return ResponseEntity.ok(convertToDTO(savedUser));
+    }
 
-        return ResponseEntity.ok(response);
+    // Get All Users
+    @GetMapping
+    public ResponseEntity<List<UserResponseDTO>> getAllUsers() {
+        List<UserResponseDTO> users = userService.getAllUsers()
+                .stream()
+                .map(this::convertToDTO)
+                .toList();
+
+        return ResponseEntity.ok(users);
+    }
+
+    // Get User By ID
+    @GetMapping("/{id}")
+    public ResponseEntity<UserResponseDTO> getUserById(@PathVariable Long id) {
+        User user = userService.getUserById(id);
+        return ResponseEntity.ok(convertToDTO(user));
     }
 }

@@ -4,126 +4,385 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Smart Expense Splitter</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
-  <aside class="sidebar">
-    <div class="brand"><span class="brand-mark">S</span><div><strong>SplitWise</strong><small>SMART EXPENSE SPLITTER</small></div></div>
-    <p class="nav-label">WORKSPACE</p>
-    <button class="nav-link active" data-view="dashboard">▦ <span>Dashboard</span></button>
-    <button class="nav-link" data-view="users">♙ <span>Users</span></button>
-    <button class="nav-link" data-view="groups">▣ <span>Groups</span></button>
-    <button class="nav-link" data-view="members">♧ <span>Group members</span></button>
-    <button class="nav-link" data-view="expenses">↗ <span>Expenses</span></button>
-    <button class="nav-link" data-view="splits">⌁ <span>Expense splits</span></button>
-    <button class="nav-link" data-view="balances">◎ <span>Balances</span></button>
-    <button class="nav-link" data-view="payments">⇄ <span>Payments</span></button>
-    <div class="sidebar-note"><span class="status-dot"></span><span>Backend connection<br><b id="connection-label">Not checked</b></span></div>
+  <div id="sidebar-overlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+    <div class="sidebar-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">₹</span>
+        <div class="brand-text">
+          <strong>Expense Splitter</strong>
+          <small>Smart Shared Finance</small>
+        </div>
+      </div>
+      <button type="button" id="sidebar-close" class="sidebar-close-btn" aria-label="Close navigation menu">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+    </div>
+
+    <p class="nav-label">Workspace</p>
+    <nav class="nav-group">
+      <button type="button" class="nav-link active" data-view="dashboard">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1.2"/><rect x="11" y="3" width="6" height="4" rx="1.2"/><rect x="11" y="9" width="6" height="8" rx="1.2"/><rect x="3" y="11" width="6" height="6" rx="1.2"/></svg>
+        </span>
+        <span>Dashboard</span>
+      </button>
+      <button type="button" class="nav-link" data-view="users">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="6.5" r="3"/><path d="M4 16.5a6 6 0 0112 0"/></svg>
+        </span>
+        <span>Users</span>
+      </button>
+      <button type="button" class="nav-link" data-view="groups">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5a2 2 0 012-2h3.2l1.6 1.8H15a2 2 0 012 2V14a2 2 0 01-2 2H5a2 2 0 01-2-2V6.5z"/></svg>
+        </span>
+        <span>Groups</span>
+      </button>
+      <button type="button" class="nav-link" data-view="members">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7" r="2.5"/><path d="M3 16a4.5 4.5 0 019 0"/><circle cx="14" cy="7.5" r="2"/><path d="M13 12.2a3.8 3.8 0 014 3.8"/></svg>
+        </span>
+        <span>Group members</span>
+      </button>
+      <button type="button" class="nav-link" data-view="expenses">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10v13l-2-1.3-1.5 1.3-1.5-1.3-1.5 1.3L7 15.2 5 16.5v-13z"/><path d="M7.5 7.5h5M7.5 10.5h3.5"/></svg>
+        </span>
+        <span>Expenses</span>
+      </button>
+      <button type="button" class="nav-link" data-view="splits">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v6M10 9l-5 4.5M10 9l5 4.5"/><circle cx="10" cy="3" r="1.2"/><circle cx="4.5" cy="14.5" r="1.8"/><circle cx="15.5" cy="14.5" r="1.8"/></svg>
+        </span>
+        <span>Expense splits</span>
+      </button>
+      <button type="button" class="nav-link" data-view="balances">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v14M6 17h8M4 7.5h12"/><path d="M4 7.5L2.5 12h3L4 7.5zM16 7.5L14.5 12h3L16 7.5z"/></svg>
+        </span>
+        <span>Balances</span>
+      </button>
+      <button type="button" class="nav-link" data-view="payments">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11l-2.5-2.5M16 13H5l2.5 2.5"/></svg>
+        </span>
+        <span>Payments</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-note">
+      <span id="sidebar-status-dot" class="status-dot checking" aria-hidden="true"></span>
+      <span>Backend connection<b id="connection-label">Not checked</b></span>
+    </div>
   </aside>
 
   <main class="main">
     <header class="topbar">
-      <div><p class="eyebrow">YOUR WORKSPACE</p><h1 id="page-title">Dashboard</h1></div>
-      <div class="api-setting"><label for="api-base">Backend URL</label><input id="api-base" value="http://localhost:8080" aria-label="Backend URL"><button id="save-api" class="btn btn-light">Save</button></div>
+      <div class="topbar-left">
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>
+        </button>
+        <div>
+          <p class="eyebrow">Your workspace</p>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span class="status-pill" title="Backend API status">
+          <span id="topbar-status-dot" class="status-dot checking" aria-hidden="true"></span>
+          <span id="topbar-status-text" class="status-pill-text">Checking...</span>
+        </span>
+        <button type="button" id="api-toggle-btn" class="api-toggle-btn" aria-expanded="false" aria-controls="api-popover" title="Configure backend URL">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.7"/><path d="M10 3v1.8M10 15.2V17M3 10h1.8M15.2 10H17M5 5l1.3 1.3M13.7 13.7L15 15M15 5l-1.3 1.3M6.3 13.7L5 15"/></svg>
+          <span class="api-toggle-label">API URL</span>
+        </button>
+        <div id="api-popover" class="api-popover" hidden>
+          <label for="api-base">Backend API Base URL</label>
+          <div class="api-setting">
+            <input id="api-base" type="text" value="http://localhost:8080" aria-label="Backend URL" placeholder="http://localhost:8080">
+            <button type="button" id="save-api" class="btn btn-primary btn-sm">Save</button>
+          </div>
+          <p class="api-popover-hint">Default Spring Boot server: http://localhost:8080</p>
+        </div>
+      </div>
     </header>
 
-    <section id="dashboard" class="view active">
-      <div class="welcome"><div><p class="eyebrow">OVERVIEW</p><h2>Manage shared expenses simply.</h2><p>Register users, organize groups, split expenses and track settlements.</p></div><div class="welcome-icon">₹</div></div>
-      <div class="stats">
-        <article class="stat-card"><span>Backend</span><strong id="dash-status">Unknown</strong><small>Connection status</small></article>
-        <article class="stat-card"><span>Selected group</span><strong id="dash-group">—</strong><small>Group ID <span id="dash-group-id">—</span></small></article>
-        <article class="stat-card"><span>Quick action</span><strong>New expense</strong><small>Use the Expenses section</small></article>
-      </div>
-      <div class="content-card"><div class="card-heading"><div><p class="eyebrow">GET STARTED</p><h3>How to use this application</h3></div></div>
-        <div class="steps"><div><b>01</b><span><strong>Create users</strong><small>Register people who will share expenses.</small></span></div><div><b>02</b><span><strong>Create a group</strong><small>For example, an Ooty trip or house expenses.</small></span></div><div><b>03</b><span><strong>Add members and expenses</strong><small>Add group members, then record each expense.</small></span></div><div><b>04</b><span><strong>Split and settle</strong><small>Generate equal splits, view balances and record payments.</small></span></div></div>
-      </div>
-      <div class="notice"><strong>Note:</strong> This is a frontend for your existing Spring Boot backend. It uses the REST endpoints already created in your project. It does not replace the backend or database.</div>
-    </section>
-
-    <section id="users" class="view">
-      <div class="section-grid">
-        <div class="content-card"><div class="card-heading"><div><p class="eyebrow">USER MANAGEMENT</p><h3>Register a user</h3></div></div>
-          <form data-endpoint="/api/users/register" data-method="POST" data-output="user-output">
-            <label>Full name<input name="name" required placeholder="e.g. Priya"></label>
-            <label>Email<input name="email" type="email" required placeholder="name@example.com"></label>
-            <label>Password<input name="password" type="password" required minlength="6" placeholder="Enter password"></label>
-            <button class="btn btn-primary">Register user</button>
-          </form><pre id="user-output" class="output">API response will appear here.</pre>
+    <div class="workspace">
+      <section id="dashboard" class="view active">
+        <div class="welcome">
+          <div>
+            <p class="eyebrow">Overview</p>
+            <h2>Manage shared expenses simply.</h2>
+            <p>Register users, organize groups, split expenses and track settlements.</p>
+          </div>
+          <div class="welcome-icon" aria-hidden="true">₹</div>
         </div>
-        <div class="content-card"><h3>Endpoint</h3><p class="endpoint"><b>POST</b> /api/users/register</p><p class="muted">A successful response returns the new user's ID, name and email.</p></div>
-      </div>
-    </section>
-
-    <section id="groups" class="view">
-      <div class="section-grid">
-        <div class="content-card"><div class="card-heading"><div><p class="eyebrow">GROUP MANAGEMENT</p><h3>Create a group</h3></div></div>
-          <form data-endpoint="/api/groups" data-method="POST" data-output="group-output">
-            <label>Group name<input name="groupName" required placeholder="e.g. Ooty Trip"></label>
-            <label>Created by user ID<input name="createdByUserId" type="number" min="1" required placeholder="e.g. 1"></label>
-            <button class="btn btn-primary">Create group</button>
-          </form><pre id="group-output" class="output">API response will appear here.</pre>
+        <div class="stats">
+          <article class="stat-card"><span>Backend</span><strong id="dash-status">Unknown</strong><small>Connection status</small></article>
+          <article class="stat-card"><span>Selected group</span><strong id="dash-group">—</strong><small>Group ID <span id="dash-group-id">—</span></small></article>
+          <article class="stat-card"><span>Quick action</span><strong>New expense</strong><small>Use the Expenses section</small></article>
         </div>
-        <div class="content-card"><div class="card-heading"><div><p class="eyebrow">YOUR GROUPS</p><h3>Find a group</h3></div><button class="btn btn-light" id="load-groups">Load groups</button></div>
-          <label>Group ID<input id="group-lookup-id" type="number" min="1" placeholder="e.g. 1"></label><button class="btn btn-light" id="load-group-one">Get group by ID</button><pre id="groups-output" class="output">Group results will appear here.</pre>
-          <p class="endpoint"><b>GET</b> /api/groups &nbsp; <b>GET</b> /api/groups/{id}</p>
+        <div class="content-card">
+          <div class="card-heading"><div><p class="eyebrow">Get started</p><h3>How to use this application</h3></div></div>
+          <div class="steps">
+            <div><b>01</b><span><strong>Create users</strong><small>Register people who will share expenses.</small></span></div>
+            <div><b>02</b><span><strong>Create a group</strong><small>For example, an Ooty trip or house expenses.</small></span></div>
+            <div><b>03</b><span><strong>Add members and expenses</strong><small>Add group members, then record each expense.</small></span></div>
+            <div><b>04</b><span><strong>Split and settle</strong><small>Generate equal splits, view balances and record payments.</small></span></div>
+          </div>
         </div>
-      </div>
-    </section>
+        <div class="notice"><strong>Note:</strong> Module 1 (Common UI Shell &amp; Reusable Components) is active. Individual modules are being upgraded step by step with ID-free searchable selections and live backend data.</div>
+      </section>
 
-    <section id="members" class="view">
-      <div class="section-grid">
-        <div class="content-card"><div class="card-heading"><div><p class="eyebrow">GROUP MEMBERS</p><h3>Add a member</h3></div></div>
-          <form data-endpoint="/api/group-members" data-method="POST" data-output="member-output">
-            <label>Group ID<input name="groupId" type="number" min="1" required></label><label>User ID<input name="userId" type="number" min="1" required></label>
-            <button class="btn btn-primary">Add member</button>
-          </form><pre id="member-output" class="output">API response will appear here.</pre>
+      <section id="users" class="view">
+        <div class="section-grid">
+          <div class="content-card">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">User management</p>
+                <h3>Register a new user</h3>
+                <p class="subtitle">Add people who will participate in shared groups and expenses.</p>
+              </div>
+            </div>
+            <form id="user-register-form" novalidate>
+              <div class="form-field">
+                <label for="user-name">Full name</label>
+                <input id="user-name" name="name" type="text" required placeholder="e.g. Priya Sharma" autocomplete="name">
+              </div>
+              <div class="form-field">
+                <label for="user-email">Email address</label>
+                <input id="user-email" name="email" type="email" required placeholder="name@example.com" autocomplete="email">
+              </div>
+              <div class="form-field">
+                <label for="user-password">Password</label>
+                <input id="user-password" name="password" type="password" required minlength="6" placeholder="Minimum 6 characters" autocomplete="new-password">
+              </div>
+              <div class="form-actions">
+                <button type="submit" id="user-submit-btn" class="btn btn-primary">Register user</button>
+                <button type="reset" id="user-reset-btn" class="btn btn-cancel">Clear</button>
+              </div>
+            </form>
+            <div id="user-feedback" class="module-feedback" hidden></div>
+          </div>
+
+          <div class="content-card">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">Directory</p>
+                <h3>Registered users</h3>
+                <p class="subtitle">Browse and search everyone registered in the workspace.</p>
+              </div>
+              <div class="heading-actions">
+                <span id="users-count-badge" class="badge badge-teal">0 users</span>
+                <button type="button" id="refresh-users-btn" class="btn btn-secondary btn-sm">Refresh</button>
+              </div>
+            </div>
+            <div class="toolbar">
+              <div class="search-input-wrap">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17"/></svg>
+                <input id="user-search-input" type="search" placeholder="Search by name or email..." aria-label="Search users by name or email">
+              </div>
+            </div>
+            <div id="users-list-container"></div>
+          </div>
         </div>
-        <div class="content-card"><h3>View group members</h3><label>Group ID<input id="members-group-id" type="number" min="1" placeholder="e.g. 1"></label><button id="load-members" class="btn btn-light">Load members</button><pre id="members-output" class="output">Member list will appear here.</pre><p class="endpoint"><b>GET</b> /api/group-members/group/{groupId}</p></div>
-      </div>
-    </section>
+      </section>
 
-    <section id="expenses" class="view">
-      <div class="section-grid">
-        <div class="content-card"><div class="card-heading"><div><p class="eyebrow">EXPENSE MANAGEMENT</p><h3>Add an expense</h3></div></div>
-          <form data-endpoint="/api/expenses" data-method="POST" data-output="expense-output">
-            <label>Description<input name="description" required placeholder="Hotel booking"></label><label>Amount (₹)<input name="amount" type="number" min="0.01" step="0.01" required></label><label>Expense date<input name="expenseDate" type="date" required></label><label>Group ID<input name="groupId" type="number" min="1" required></label><label>Paid by user ID<input name="paidByUserId" type="number" min="1" required></label>
-            <button class="btn btn-primary">Add expense</button>
-          </form><pre id="expense-output" class="output">API response will appear here.</pre>
+      <section id="groups" class="view">
+        <div class="section-grid">
+          <div class="content-card">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">Group management</p>
+                <h3>Create a new group</h3>
+                <p class="subtitle">Organize trips, roommates, or shared events under a clear group name.</p>
+              </div>
+            </div>
+            <form id="group-create-form" novalidate>
+              <div class="form-field">
+                <label for="group-name">Group name</label>
+                <input id="group-name" name="groupName" type="text" required placeholder="e.g. Ooty Trip, Flat Expenses">
+              </div>
+              <div class="form-field">
+                <label id="group-creator-label" for="group-creator-trigger">Created By</label>
+                <div id="group-creator-select"></div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" id="group-submit-btn" class="btn btn-primary">Create group</button>
+                <button type="reset" id="group-reset-btn" class="btn btn-cancel">Clear</button>
+              </div>
+            </form>
+            <div id="group-feedback" class="module-feedback" hidden></div>
+          </div>
+
+          <div class="content-card">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">Directory</p>
+                <h3>Your groups</h3>
+                <p class="subtitle">Search and filter groups by name or creator.</p>
+              </div>
+              <div class="heading-actions">
+                <span id="groups-count-badge" class="badge badge-teal">0 groups</span>
+                <button type="button" id="refresh-groups-btn" class="btn btn-secondary btn-sm">Refresh</button>
+              </div>
+            </div>
+            <div class="toolbar toolbar-wrap">
+              <div class="search-input-wrap">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17"/></svg>
+                <input id="group-search-input" type="search" placeholder="Search by group or creator..." aria-label="Search groups">
+              </div>
+              <div id="group-filter-creator" class="filter-select-wrap"></div>
+            </div>
+            <div id="groups-list-container"></div>
+          </div>
         </div>
-        <div class="content-card"><h3>View group expenses</h3><label>Group ID<input id="expenses-group-id" type="number" min="1" placeholder="e.g. 1"></label><button id="load-expenses" class="btn btn-light">Load expenses</button><pre id="expenses-output" class="output">Expense list will appear here.</pre><p class="endpoint"><b>GET</b> /api/expenses/group/{groupId}</p></div>
-      </div>
-    </section>
+      </section>
 
-    <section id="splits" class="view">
-      <div class="section-grid">
-        <div class="content-card"><div class="card-heading"><div><p class="eyebrow">EXPENSE SPLITTING</p><h3>Split an expense equally</h3></div></div>
-          <form data-endpoint="/api/expense-splits" data-method="POST" data-output="split-output"><label>Expense ID<input name="expenseId" type="number" min="1" required></label><button class="btn btn-primary">Generate split</button></form><pre id="split-output" class="output">Split results will appear here.</pre>
+      <section id="members" class="view">
+        <div class="section-grid">
+          <div class="content-card">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">Group members</p>
+                <h3>Add a member</h3>
+                <p class="subtitle">Select a group and pick a registered user by name or email.</p>
+              </div>
+            </div>
+            <form id="member-add-form" novalidate>
+              <div class="form-field">
+                <label id="member-group-label" for="member-group-trigger">Group</label>
+                <div id="member-group-select"></div>
+              </div>
+              <div class="form-field">
+                <label id="member-user-label" for="member-user-trigger">User</label>
+                <div id="member-user-select"></div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" id="member-submit-btn" class="btn btn-primary">Add member</button>
+                <button type="reset" id="member-reset-btn" class="btn btn-cancel">Clear</button>
+              </div>
+            </form>
+            <div id="member-feedback" class="module-feedback" hidden></div>
+          </div>
+
+          <div class="content-card">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">Members list</p>
+                <h3 id="members-panel-title">Group members</h3>
+                <p id="members-panel-subtitle" class="subtitle">Select a group to view, search, or remove members.</p>
+              </div>
+              <div class="heading-actions">
+                <span id="members-count-badge" class="badge badge-teal">0 members</span>
+                <button type="button" id="refresh-members-btn" class="btn btn-secondary btn-sm">Refresh</button>
+              </div>
+            </div>
+            <div class="toolbar toolbar-wrap">
+              <div id="members-view-group-select" class="filter-select-wrap"></div>
+              <div class="search-input-wrap">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17"/></svg>
+                <input id="member-search-input" type="search" placeholder="Search members by name or email..." aria-label="Search group members">
+              </div>
+            </div>
+            <div id="members-list-container"></div>
+          </div>
         </div>
-        <div class="content-card"><h3>View expense split</h3><label>Expense ID<input id="split-expense-id" type="number" min="1"></label><button id="load-splits" class="btn btn-light">Load split</button><pre id="splits-output" class="output">Split details will appear here.</pre><p class="endpoint"><b>GET</b> /api/expense-splits/expense/{expenseId}</p></div>
-      </div>
-    </section>
+      </section>
 
-    <section id="balances" class="view">
-      <div class="content-card narrow"><div class="card-heading"><div><p class="eyebrow">BALANCE MANAGEMENT</p><h3>Group balances and settlements</h3></div></div>
-        <label>Group ID<input id="balance-group-id" type="number" min="1" placeholder="e.g. 1"></label><button id="load-balances" class="btn btn-primary">Calculate balances</button><pre id="balances-output" class="output">Balance details will appear here.</pre>
-        <p class="endpoint"><b>GET</b> /api/balances/group/{groupId}</p><p class="muted">Only expenses with generated splits are included in the balance calculation.</p>
-      </div>
-    </section>
-
-    <section id="payments" class="view">
-      <div class="section-grid">
-        <div class="content-card"><div class="card-heading"><div><p class="eyebrow">PAYMENT TRACKING</p><h3>Record a payment</h3></div></div>
-          <form data-endpoint="/api/payments" data-method="POST" data-output="payment-output">
-            <label>Amount (₹)<input name="amount" type="number" min="0.01" step="0.01" required></label><label>Payment date<input name="paymentDate" type="date" required></label><label>Description<input name="description" required placeholder="Expense settlement"></label><label>Group ID<input name="groupId" type="number" min="1" required></label><label>Paid by user ID<input name="paidByUserId" type="number" min="1" required></label><label>Received by user ID<input name="receivedByUserId" type="number" min="1" required></label>
-            <button class="btn btn-primary">Record payment</button>
-          </form><pre id="payment-output" class="output">API response will appear here.</pre>
+      <section id="expenses" class="view">
+        <div class="section-grid">
+          <div class="content-card">
+            <div class="card-heading"><div><p class="eyebrow">Expense management</p><h3>Add an expense</h3></div></div>
+            <form data-endpoint="/api/expenses" data-method="POST" data-output="expense-output">
+              <label>Description<input name="description" required placeholder="Hotel booking"></label>
+              <label>Amount (₹)<input name="amount" type="number" min="0.01" step="0.01" required></label>
+              <label>Expense date<input name="expenseDate" type="date" required></label>
+              <label>Group ID<input name="groupId" type="number" min="1" required></label>
+              <label>Paid by user ID<input name="paidByUserId" type="number" min="1" required></label>
+              <button class="btn btn-primary">Add expense</button>
+            </form>
+            <pre id="expense-output" class="output">API response will appear here.</pre>
+          </div>
+          <div class="content-card">
+            <h3>View group expenses</h3>
+            <label>Group ID<input id="expenses-group-id" type="number" min="1" placeholder="e.g. 1"></label>
+            <div class="form-actions"><button type="button" id="load-expenses" class="btn btn-secondary btn-sm">Load expenses</button></div>
+            <pre id="expenses-output" class="output">Expense list will appear here.</pre>
+            <p class="endpoint"><b>GET</b> /api/expenses/group/{groupId}</p>
+          </div>
         </div>
-        <div class="content-card"><h3>View group payments</h3><label>Group ID<input id="payments-group-id" type="number" min="1" placeholder="e.g. 1"></label><button id="load-payments" class="btn btn-light">Load payments</button><pre id="payments-output" class="output">Payment list will appear here.</pre><p class="endpoint"><b>GET</b> /api/payments/group/{groupId}</p></div>
-      </div>
-    </section>
+      </section>
+
+      <section id="splits" class="view">
+        <div class="section-grid">
+          <div class="content-card">
+            <div class="card-heading"><div><p class="eyebrow">Expense splitting</p><h3>Split an expense equally</h3></div></div>
+            <form data-endpoint="/api/expense-splits" data-method="POST" data-output="split-output">
+              <label>Expense ID<input name="expenseId" type="number" min="1" required></label>
+              <button class="btn btn-primary">Generate split</button>
+            </form>
+            <pre id="split-output" class="output">Split results will appear here.</pre>
+          </div>
+          <div class="content-card">
+            <h3>View expense split</h3>
+            <label>Expense ID<input id="split-expense-id" type="number" min="1"></label>
+            <div class="form-actions"><button type="button" id="load-splits" class="btn btn-secondary btn-sm">Load split</button></div>
+            <pre id="splits-output" class="output">Split details will appear here.</pre>
+            <p class="endpoint"><b>GET</b> /api/expense-splits/expense/{expenseId}</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="balances" class="view">
+        <div class="content-card narrow">
+          <div class="card-heading"><div><p class="eyebrow">Balance management</p><h3>Group balances and settlements</h3></div></div>
+          <label>Group ID<input id="balance-group-id" type="number" min="1" placeholder="e.g. 1"></label>
+          <div class="form-actions"><button type="button" id="load-balances" class="btn btn-primary">Calculate balances</button></div>
+          <div id="balances-output" class="output">Balance details will appear here.</div>
+          <p class="endpoint"><b>GET</b> /api/balances/group/{groupId}</p>
+          <p class="muted">Only expenses with generated splits are included in the balance calculation.</p>
+        </div>
+      </section>
+
+      <section id="payments" class="view">
+        <div class="section-grid">
+          <div class="content-card">
+            <div class="card-heading"><div><p class="eyebrow">Payment tracking</p><h3>Record a payment</h3></div></div>
+            <form data-endpoint="/api/payments" data-method="POST" data-output="payment-output">
+              <label>Amount (₹)<input name="amount" type="number" min="0.01" step="0.01" required></label>
+              <label>Payment date<input name="paymentDate" type="date" required></label>
+              <label>Description<input name="description" required placeholder="Expense settlement"></label>
+              <label>Group ID<input name="groupId" type="number" min="1" required></label>
+              <label>Paid by user ID<input name="paidByUserId" type="number" min="1" required></label>
+              <label>Received by user ID<input name="receivedByUserId" type="number" min="1" required></label>
+              <button class="btn btn-primary">Record payment</button>
+            </form>
+            <pre id="payment-output" class="output">API response will appear here.</pre>
+          </div>
+          <div class="content-card">
+            <h3>View group payments</h3>
+            <label>Group ID<input id="payments-group-id" type="number" min="1" placeholder="e.g. 1"></label>
+            <div class="form-actions"><button type="button" id="load-payments" class="btn btn-secondary btn-sm">Load payments</button></div>
+            <pre id="payments-output" class="output">Payment list will appear here.</pre>
+            <p class="endpoint"><b>GET</b> /api/payments/group/{groupId}</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
     <footer>Smart Expense Splitter · Spring Boot + MySQL</footer>
   </main>
-  <div id="toast" class="toast" role="status"></div>
-  <script src="app.js"></script>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+  <div id="confirm-modal-root"></div>
+  <script src="ui.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

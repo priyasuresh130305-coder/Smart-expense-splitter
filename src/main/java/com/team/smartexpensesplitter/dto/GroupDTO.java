@@ -15,7 +15,7 @@ public class GroupDTO {
     }
 
     public GroupDTO(String groupName, Long createdByUserId) {
-        this.groupName = groupName;
+        setGroupName(groupName);
         this.createdByUserId = createdByUserId;
     }
 
@@ -24,7 +24,7 @@ public class GroupDTO {
     }
 
     public void setGroupName(String groupName) {
-        this.groupName = groupName;
+        this.groupName = groupName != null ? groupName.trim() : null;
     }
 
     public Long getCreatedByUserId() {

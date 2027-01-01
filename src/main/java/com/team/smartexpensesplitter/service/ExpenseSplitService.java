@@ -136,6 +136,29 @@ public class ExpenseSplitService {
                 .map(this::convertToResponse)
                 .toList();
     }
+    // Delete Existing Expense Splits
+    @Transactional
+    public void deleteExpenseSplits(Long expenseId) {
+
+        if (!expenseRepository.existsById(expenseId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Expense not found"
+            );
+        }
+
+        List<ExpenseSplit> splits =
+                expenseSplitRepository.findByExpense_Id(expenseId);
+
+        if (splits.isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "No expense splits found"
+            );
+        }
+
+        expenseSplitRepository.deleteAll(splits);
+    }
 
     // Convert Entity to Response DTO
     private ExpenseSplitResponseDTO convertToResponse(

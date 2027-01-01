@@ -35,21 +35,17 @@ public class GroupMemberService {
     public GroupMember addMember(Long groupId, Long userId) {
 
         Group group = groupRepository.findById(groupId)
-                .orElseThrow(() ->
-                        new RuntimeException("Group not found"));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Selected group not found."));
 
         User user = userRepository.findById(userId)
-                .orElseThrow(() ->
-                        new RuntimeException("User not found"));
-
-        boolean alreadyExists =
-                groupMemberRepository
-                        .existsByGroup_IdAndUser_Id(groupId, userId);
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Selected user not found."));
 
         if (groupMemberRepository.existsByGroup_IdAndUser_Id(groupId, userId)) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
-                    "User is already a member of this group"
+                    "This user is already a member of the selected group."
             );
         }
 
@@ -65,7 +61,8 @@ public class GroupMemberService {
     public List<GroupMember> getGroupMembers(Long groupId) {
 
         if (!groupRepository.existsById(groupId)) {
-            throw new RuntimeException("Group not found");
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "Group not found.");
         }
 
         return groupMemberRepository.findByGroup_Id(groupId);
@@ -75,8 +72,8 @@ public class GroupMemberService {
     public void removeMember(Long memberId) {
 
         GroupMember member = groupMemberRepository.findById(memberId)
-                .orElseThrow(() ->
-                        new RuntimeException("Group member not found"));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Group member not found."));
 
         groupMemberRepository.delete(member);
     }

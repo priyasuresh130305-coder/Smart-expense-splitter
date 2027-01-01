@@ -33,6 +33,15 @@ public class ExpenseSplitController {
                 .body(expenseSplitService.splitExpense(
                         dto.getExpenseId()));
     }
+    // Delete Expense Splits
+    @DeleteMapping("/expense/{expenseId}")
+    public ResponseEntity<Void> deleteExpenseSplits(
+            @PathVariable Long expenseId) {
+
+        expenseSplitService.deleteExpenseSplits(expenseId);
+
+        return ResponseEntity.noContent().build();
+    }
 
     // Get Expense Splits
     @GetMapping("/expense/{expenseId}")

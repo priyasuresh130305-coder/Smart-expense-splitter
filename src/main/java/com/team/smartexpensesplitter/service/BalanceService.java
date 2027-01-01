@@ -136,66 +136,80 @@ public class BalanceService {
     }
 
     // Calculate who owes whom
-    private List<SettlementDTO> calculateSettlements(
-            List<MemberBalanceDTO> balances) {
+    private List<SettlementDTO> calculateSettlements(List<MemberBalanceDTO> balances) {
+
+        List<SettlementDTO> settlements = new ArrayList<>();
 
         List<MemberBalanceDTO> debtors = new ArrayList<>();
         List<MemberBalanceDTO> creditors = new ArrayList<>();
 
+        List<BigDecimal> debtorAmounts = new ArrayList<>();
+        List<BigDecimal> creditorAmounts = new ArrayList<>();
+
+        // Separate debtors and creditors
         for (MemberBalanceDTO member : balances) {
 
             if (member.getBalance().compareTo(BigDecimal.ZERO) < 0) {
                 debtors.add(member);
+                debtorAmounts.add(member.getBalance().abs());
             }
-
-            if (member.getBalance().compareTo(BigDecimal.ZERO) > 0) {
+            else if (member.getBalance().compareTo(BigDecimal.ZERO) > 0) {
                 creditors.add(member);
+                creditorAmounts.add(member.getBalance());
             }
         }
-
-        List<SettlementDTO> settlements = new ArrayList<>();
 
         int debtorIndex = 0;
         int creditorIndex = 0;
 
+        // Calculate settlements without changing original balances
         while (debtorIndex < debtors.size()
                 && creditorIndex < creditors.size()) {
 
             MemberBalanceDTO debtor = debtors.get(debtorIndex);
             MemberBalanceDTO creditor = creditors.get(creditorIndex);
 
-            BigDecimal amountOwed =
-                    debtor.getBalance().abs();
+            BigDecimal amountOwed = debtorAmounts.get(debtorIndex);
+            BigDecimal amountToReceive = creditorAmounts.get(creditorIndex);
 
-            BigDecimal amountToReceive =
-                    creditor.getBalance();
+            BigDecimal settlementAmount = amountOwed.min(amountToReceive);
 
-            BigDecimal settlementAmount =
-                    amountOwed.min(amountToReceive);
+            SettlementDTO settlement = new SettlementDTO();
 
-            settlements.add(new SettlementDTO(
-                    debtor.getUserId(),
-                    debtor.getUserName(),
-                    creditor.getUserId(),
-                    creditor.getUserName(),
-                    settlementAmount
-            ));
+            settlement.setFromUserId(debtor.getUserId());
+            settlement.setFromUserName(debtor.getUserName());
 
-            debtor.setBalance(
-                    debtor.getBalance().add(settlementAmount));
+            settlement.setToUserId(creditor.getUserId());
+            settlement.setToUserName(creditor.getUserName());
 
-            creditor.setBalance(
-                    creditor.getBalance().subtract(settlementAmount));
+            settlement.setAmount(settlementAmount);
 
-            if (debtor.getBalance().compareTo(BigDecimal.ZERO) == 0) {
+            settlements.add(settlement);
+
+            // Update temporary amounts only
+            debtorAmounts.set(
+                    debtorIndex,
+                    amountOwed.subtract(settlementAmount)
+            );
+
+            creditorAmounts.set(
+                    creditorIndex,
+                    amountToReceive.subtract(settlementAmount)
+            );
+
+            if (debtorAmounts.get(debtorIndex)
+                    .compareTo(BigDecimal.ZERO) == 0) {
                 debtorIndex++;
             }
 
-            if (creditor.getBalance().compareTo(BigDecimal.ZERO) == 0) {
+            if (creditorAmounts.get(creditorIndex)
+                    .compareTo(BigDecimal.ZERO) == 0) {
                 creditorIndex++;
             }
         }
 
         return settlements;
     }
+
+
 }

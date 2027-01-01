@@ -21,8 +21,8 @@ public class UserDTO {
     }
 
     public UserDTO(String name, String email, String password) {
-        this.name = name;
-        this.email = email;
+        setName(name);
+        setEmail(email);
         this.password = password;
     }
 
@@ -31,7 +31,7 @@ public class UserDTO {
     }
 
     public void setName(String name) {
-        this.name = name;
+        this.name = name != null ? name.trim() : null;
     }
 
     public String getEmail() {
@@ -39,7 +39,7 @@ public class UserDTO {
     }
 
     public void setEmail(String email) {
-        this.email = email;
+        this.email = email != null ? email.trim() : null;
     }
 
     public String getPassword() {
